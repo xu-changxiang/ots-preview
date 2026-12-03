@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTS · 概念预览</title>
+<style>
+
+* { box-sizing: border-box; }
+:root {
+    color-scheme: dark;
+    color: #eceef4;
+    background: #101318;
+    font: 15px/1.55 "Microsoft YaHei", system-ui, sans-serif;
+    --muted: #a7b0c0;
+    --line: #303844;
+    --panel: #181e26;
+}
+body { margin: 0; }
+main { max-width: 1040px; margin: 0 auto; padding: 48px 32px; }
+header { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.scope { color: var(--accent); font-size: 14px; margin: 0 0 9px; }
+h1 { font-size: clamp(28px,5vw,44px); letter-spacing: -.03em; margin: 0; line-height: 1.2; }
+.subtitle { color: var(--muted); margin: 10px 0 0; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 22px 0; }
+.cards article, section { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 20px; }
+.cards p { color: var(--muted); margin: 0; font-size: 13px; }
+.cards strong { display: block; color: var(--accent); font-size: 23px; margin: 6px 0 4px; }
+h2 { margin: 0 0 13px; font-size: 19px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: 13px; font-weight: 500; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { font-variant-numeric: tabular-nums; }
+td:last-child { color: var(--accent); }
+@media (max-width: 640px) {
+    main { padding: 25px 15px; }
+    section, .cards article { padding: 12px; }
+    .cards { gap: 10px; }
+    th, td { padding: 7px 5px; }
+    .cards strong { font-size: 18px; }
+}
+
+:root { --accent: #8acda1; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="scope">概念预览 · 虚构数据 · 仅供公开技术参考</p>
+<h1>OTS</h1>
+<p class="subtitle">历史信息回看</p>
+</header>
+<div class="cards"><article><p>演示对象</p><strong>虚构活动简报</strong><p>两次版本展示</p></article><article><p>回看时点</p><strong>10:00</strong><p>虚构时间</p></article></div>
+<section aria-labelledby="demo-title">
+<h2 id="demo-title">虚构案例记录</h2>
+<table><thead><tr><th scope="col">视图</th><th scope="col">展示版本</th><th scope="col">内容摘要</th></tr></thead><tbody><tr><td>10:00 历史视图</td><td>版本 1</td><td>活动计划周六举行</td></tr><tr><td>16:00 后续视图</td><td>版本 2</td><td>活动调整至周日举行</td></tr></tbody></table>
+</section>
+</main>
+</body>
+</html>
