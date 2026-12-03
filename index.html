@@ -1,61 +1,118 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OTS · 概念预览</title>
 <style>
-
-* { box-sizing: border-box; }
-:root {
-    color-scheme: dark;
-    color: #eceef4;
-    background: #101318;
-    font: 15px/1.55 "Microsoft YaHei", system-ui, sans-serif;
-    --muted: #a7b0c0;
-    --line: #303844;
-    --panel: #181e26;
+*{box-sizing:border-box}
+:root{font:15px/1.5 "Microsoft YaHei","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);color-scheme:dark}
+body{margin:0}.light{color-scheme:light}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{max-width:1330px;margin:auto;padding:25px 32px 36px}
+.brandbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:700}
+.brandmark{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--accent);color:var(--badge-ink);font-family:system-ui;border-radius:5px;font-size:12px}
+.scope{font-size:12px;color:var(--muted);padding:5px 9px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:13px}
+nav a{padding:5px 0}nav a:first-child{color:var(--ink);box-shadow:inset 0 -1px var(--accent)}
+nav a:hover{color:var(--accent)}
+h1,h2,h3,p,figure,dl{margin:0}
+h1{font-size:clamp(27px,3.3vw,40px);letter-spacing:-.045em;line-height:1.2}
+h2{font-size:17px;line-height:1.35}h3{font-size:14px}
+.lead{margin:24px 0 19px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.lead p{margin-top:7px;font-size:13px;color:var(--muted)}
+.meta,.muted,figcaption{color:var(--muted);font-size:12px}
+.mono,time,.num{font-family:"Cascadia Mono","Consolas",monospace;font-variant-numeric:tabular-nums}
+.accent{color:var(--accent)}.down{color:var(--down)}
+.panel{background:var(--panel);border:1px solid var(--line);min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 17px;border-bottom:1px solid var(--line)}
+.body{padding:16px 17px}
+.list{margin:0;padding:0;list-style:none}
+.list>li{padding:11px 0;border-bottom:1px solid var(--line)}.list>li:last-child{border-bottom:0}
+.list p{color:var(--muted);font-size:12px;margin-top:3px}
+.pill{font-size:11px;color:var(--accent);padding:3px 7px;border:1px solid var(--line);border-radius:3px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;color:var(--muted);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+.chart-box{padding:12px 17px 10px}
+.chart{position:relative;margin:8px 38px 28px 4px;min-height:185px;background:
+ repeating-linear-gradient(to right,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%);overflow:visible}
+.plot-fill,.plot-line{pointer-events:none;position:absolute;inset:0}
+.plot-fill{background:linear-gradient(color-mix(in srgb,var(--accent) 23%,transparent),transparent)}
+.plot-line{background:var(--series,var(--accent))}
+.candle{position:absolute;width:2px;background:var(--candle-color);transform:translateX(-50%)}
+.candle i{position:absolute;left:50%;width:min(13px,2.8vw);transform:translateX(-50%);background:var(--candle-color);min-height:3px}
+.chart-event{position:absolute;font-size:11px;color:var(--accent);border-left:1px dashed var(--accent);padding-left:5px;height:82%;top:5%}
+.chart-y{position:absolute;left:100%;margin-left:7px;color:var(--muted);font:11px "Cascadia Mono",monospace;transform:translateY(-50%)}
+.chart-x{position:absolute;top:100%;margin-top:6px;color:var(--muted);font:11px "Cascadia Mono",monospace;transform:translateX(-50%);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:5px;font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;background:var(--accent)}
+.small-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.small-grid>div{padding:13px 16px;border-right:1px solid var(--line)}
+.small-grid>div:last-child{border-right:0}
+.small-grid dt{color:var(--muted);font-size:11px}.small-grid dd{margin:3px 0 0;font-size:21px;font-weight:700}
+footer{margin-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:760px){
+ .shell{padding:15px 14px 25px}.brandbar{flex-wrap:wrap;gap:10px}.brandbar nav{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap}
+ .lead{align-items:flex-start;flex-direction:column;margin:20px 0 16px}
+ .panel-head,.body{padding:12px}.small-grid>div{padding:9px}.small-grid dd{font-size:16px}
+ .chart-box{padding:10px 12px 7px}.chart{min-height:160px;margin-right:32px}th,td{padding:7px 6px}
 }
-body { margin: 0; }
-main { max-width: 1040px; margin: 0 auto; padding: 48px 32px; }
-header { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-.scope { color: var(--accent); font-size: 14px; margin: 0 0 9px; }
-h1 { font-size: clamp(28px,5vw,44px); letter-spacing: -.03em; margin: 0; line-height: 1.2; }
-.subtitle { color: var(--muted); margin: 10px 0 0; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 22px 0; }
-.cards article, section { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 20px; }
-.cards p { color: var(--muted); margin: 0; font-size: 13px; }
-.cards strong { display: block; color: var(--accent); font-size: 23px; margin: 6px 0 4px; }
-h2 { margin: 0 0 13px; font-size: 19px; }
-table { border-collapse: collapse; width: 100%; }
-th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-size: 13px; font-weight: 500; }
-tbody tr:last-child td { border-bottom: 0; }
-td:first-child { font-variant-numeric: tabular-nums; }
-td:last-child { color: var(--accent); }
-@media (max-width: 640px) {
-    main { padding: 25px 15px; }
-    section, .cards article { padding: 12px; }
-    .cards { gap: 10px; }
-    th, td { padding: 7px 5px; }
-    .cards strong { font-size: 18px; }
-}
 
-:root { --accent: #8acda1; }
+
+.chart-h{position:absolute;left:0;right:0;border-top:1px solid var(--line);pointer-events:none}
+
+
+:root{--paper:#eef0e9;--panel:#f9faf5;--ink:#223a3b;--muted:#506968;--line:#c9d3c8;--accent:#307567;--badge-ink:#fff;--down:#a45b49}
+.ots-grid{display:grid;grid-template-columns:166px minmax(0,1fr);gap:16px}
+.ots-side{display:block;padding:11px 0;align-self:start}
+.ots-side a{display:block;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.ots-side a:first-of-type{border-left:3px solid var(--accent);background:#e5eee8;padding-left:11px}
+.ots-side a:last-child{border-bottom:0}
+.ots-side p{font-size:11px;padding:0 14px 8px;color:var(--muted)}
+.ots-content{min-width:0}
+.ots-metrics{border-bottom:1px solid var(--line)}
+.ots-panels{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(200px,1fr);gap:13px;margin-top:13px}
+.map{position:relative;margin:13px;min-height:178px;background:#e4eeea;overflow:hidden;background-image:radial-gradient(#95afa5 1px,transparent 1px);background-size:19px 19px}
+.ground{position:absolute;height:100%;width:54%;background:#c4d6c5;clip-path:polygon(0 0,56% 0,57% 16%,74% 26%,57% 41%,72% 54%,52% 71%,63% 86%,49% 100%,0 100%)}
+.ground.right{right:-4%;transform:scaleX(-1);background:#cfdbce}
+.route{position:absolute;height:2px;background:repeating-linear-gradient(to right,#327e70 0 9px,transparent 9px 14px);transform-origin:left center}
+.route-a{width:39%;left:21%;top:34%;transform:rotate(18deg)}.route-b{width:31%;left:53%;top:63%;transform:rotate(-13deg)}
+.station{position:absolute;font-size:11px;font-weight:700;white-space:nowrap;color:#2c4a46}
+.station i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px;background:#2e786a}
+.s1{left:18%;top:24%}.s2{left:46%;top:64%}.s3{left:71%;top:45%}
+.snapshot{margin-top:13px}
+@media(max-width:940px){.ots-grid{grid-template-columns:125px minmax(0,1fr)}.ots-panels{grid-template-columns:1fr 1fr}}
+@media(max-width:690px){.ots-grid,.ots-panels{grid-template-columns:1fr}.ots-side{display:flex;flex-wrap:wrap;padding:0}.ots-side p{display:none}.ots-side a{padding:8px 10px;border-bottom:0}.ots-side a:first-of-type{padding-left:7px}.map{min-height:160px}.s3{left:66%}}
 </style>
 </head>
 <body>
-<main>
-<header>
-<p class="scope">概念预览 · 虚构数据 · 仅供公开技术参考</p>
-<h1>OTS</h1>
-<p class="subtitle">历史信息回看</p>
-</header>
-<div class="cards"><article><p>演示对象</p><strong>虚构活动简报</strong><p>两次版本展示</p></article><article><p>回看时点</p><strong>10:00</strong><p>虚构时间</p></article></div>
-<section aria-labelledby="demo-title">
-<h2 id="demo-title">虚构案例记录</h2>
-<table><thead><tr><th scope="col">视图</th><th scope="col">展示版本</th><th scope="col">内容摘要</th></tr></thead><tbody><tr><td>10:00 历史视图</td><td>版本 1</td><td>活动计划周六举行</td></tr><tr><td>16:00 后续视图</td><td>版本 2</td><td>活动调整至周日举行</td></tr></tbody></table>
+<div class="shell">
+<header class="brandbar"><a class="brand" href="#main"><i class="brandmark" aria-hidden="true">油</i>OTS</a><nav aria-label="工作区导航"><a href="#world">市场快照</a><a href="#routes">物流视图</a><a href="#sources">证据记录</a></nav><span class="scope">概念预览 · 虚构数据</span></header>
+<main id="main">
+<div class="lead"><div><h1>原油研究工作区</h1><p>在同一视图查看供需快照、物流和来源记录。</p></div><span class="mono meta">样例日 16:00</span></div>
+<div class="ots-grid">
+<nav class="panel ots-side" aria-label="研究栏目"><p>研究工作区</p><a href="#world">全球简报</a><a href="#routes">供需与物流</a><a href="#sources">证据与时点</a></nav>
+<div class="ots-content">
+<section class="panel" id="world" aria-labelledby="world-title"><div class="panel-head"><h2 id="world-title">样例供需快照</h2><span class="pill">合成数据</span></div><div class="ots-metrics"><dl class="small-grid"><div><dt>供应指数</dt><dd class="num">104.2</dd></div><div><dt>需求指数</dt><dd class="num">101.8</dd></div><div><dt>库存指数</dt><dd class="num">98.6</dd></div></dl></div></section>
+<div class="ots-panels" id="routes">
+<section class="panel" aria-labelledby="route-title">
+ <div class="panel-head"><h2 id="route-title">物流线路示意</h2><span class="meta">虚构区域</span></div>
+ <div class="map" role="img" aria-label="示意路线连接虚构的北部装运区、中部中转区和南部接卸区">
+   <span class="ground"></span><span class="ground right"></span><span class="route route-a"></span><span class="route route-b"></span>
+   <span class="station s1"><i></i>北部装运区</span><span class="station s2"><i></i>中部中转区</span><span class="station s3"><i></i>南部接卸区</span>
+ </div>
 </section>
+<section class="panel" aria-labelledby="region-title"><div class="panel-head"><h2 id="region-title">节点记录</h2></div><table class=""><thead><tr><th scope="col">样例节点</th><th scope="col">数量</th><th scope="col">待核对项</th></tr></thead><tbody><tr><td>北部装运区</td><td>86</td><td>更新装运窗口</td></tr><tr><td>中部中转区</td><td>74</td><td>核对到港统计</td></tr><tr><td>南部接卸区</td><td>92</td><td>补充卸货记录</td></tr></tbody></table></section>
+</div>
+<section class="panel snapshot" id="sources" aria-labelledby="source-title"><div class="panel-head"><h2 id="source-title">证据与时点</h2><span class="meta">虚构记录</span></div><table class=""><thead><tr><th scope="col">时点</th><th scope="col">样例文档</th><th scope="col">记录状态</th></tr></thead><tbody><tr><td>08:00</td><td>样例日供需简报</td><td>首次登记</td></tr><tr><td>11:20</td><td>虚构港口更新</td><td>补充到港信息</td></tr><tr><td>16:00</td><td>样例日供需简报</td><td>修订版</td></tr></tbody></table></section>
+</div>
+</div>
 </main>
+<footer>仅供公开技术参考 · 图表与案例均为合成数据</footer>
+</div>
 </body>
 </html>
