@@ -1,118 +1,66 @@
-<!doctype html>
-<html lang="zh-CN" class="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OTS · 概念预览</title>
 <style>
 *{box-sizing:border-box}
-:root{font:15px/1.5 "Microsoft YaHei","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);color-scheme:dark}
-body{margin:0}.light{color-scheme:light}
-a{color:inherit;text-decoration:none}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.shell{max-width:1330px;margin:auto;padding:25px 32px 36px}
-.brandbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:17px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:700}
-.brandmark{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--accent);color:var(--badge-ink);font-family:system-ui;border-radius:5px;font-size:12px}
-.scope{font-size:12px;color:var(--muted);padding:5px 9px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
-nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:13px}
-nav a{padding:5px 0}nav a:first-child{color:var(--ink);box-shadow:inset 0 -1px var(--accent)}
-nav a:hover{color:var(--accent)}
-h1,h2,h3,p,figure,dl{margin:0}
-h1{font-size:clamp(27px,3.3vw,40px);letter-spacing:-.045em;line-height:1.2}
-h2{font-size:17px;line-height:1.35}h3{font-size:14px}
-.lead{margin:24px 0 19px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.lead p{margin-top:7px;font-size:13px;color:var(--muted)}
-.meta,.muted,figcaption{color:var(--muted);font-size:12px}
-.mono,time,.num{font-family:"Cascadia Mono","Consolas",monospace;font-variant-numeric:tabular-nums}
-.accent{color:var(--accent)}.down{color:var(--down)}
-.panel{background:var(--panel);border:1px solid var(--line);min-width:0}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 17px;border-bottom:1px solid var(--line)}
-.body{padding:16px 17px}
-.list{margin:0;padding:0;list-style:none}
-.list>li{padding:11px 0;border-bottom:1px solid var(--line)}.list>li:last-child{border-bottom:0}
-.list p{color:var(--muted);font-size:12px;margin-top:3px}
-.pill{font-size:11px;color:var(--accent);padding:3px 7px;border:1px solid var(--line);border-radius:3px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:11px;color:var(--muted);font-weight:600}
-tbody tr:last-child td{border-bottom:0}
-.chart-box{padding:12px 17px 10px}
-.chart{position:relative;margin:8px 38px 28px 4px;min-height:185px;background:
- repeating-linear-gradient(to right,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%);overflow:visible}
-.plot-fill,.plot-line{pointer-events:none;position:absolute;inset:0}
-.plot-fill{background:linear-gradient(color-mix(in srgb,var(--accent) 23%,transparent),transparent)}
-.plot-line{background:var(--series,var(--accent))}
-.candle{position:absolute;width:2px;background:var(--candle-color);transform:translateX(-50%)}
-.candle i{position:absolute;left:50%;width:min(13px,2.8vw);transform:translateX(-50%);background:var(--candle-color);min-height:3px}
-.chart-event{position:absolute;font-size:11px;color:var(--accent);border-left:1px dashed var(--accent);padding-left:5px;height:82%;top:5%}
-.chart-y{position:absolute;left:100%;margin-left:7px;color:var(--muted);font:11px "Cascadia Mono",monospace;transform:translateY(-50%)}
-.chart-x{position:absolute;top:100%;margin-top:6px;color:var(--muted);font:11px "Cascadia Mono",monospace;transform:translateX(-50%);white-space:nowrap}
-.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:5px;font-size:12px;color:var(--muted)}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;background:var(--accent)}
-.small-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.small-grid>div{padding:13px 16px;border-right:1px solid var(--line)}
-.small-grid>div:last-child{border-right:0}
-.small-grid dt{color:var(--muted);font-size:11px}.small-grid dd{margin:3px 0 0;font-size:21px;font-weight:700}
-footer{margin-top:16px;color:var(--muted);font-size:12px}
+:root{color-scheme:dark;font:14px/1.5 "Microsoft YaHei","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{margin:0}.shell{max-width:1500px;margin:auto;padding:0 20px 24px}
+a{color:inherit;text-decoration:none}a:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+header.top{min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);margin-bottom:13px}
+.brand{font-size:17px;font-weight:700;white-space:nowrap}
+.top nav,.tabs,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.top nav a:hover{color:var(--accent)}
+.scope,.tag,.redact{padding:3px 8px;border:1px solid var(--line);border-radius:4px;white-space:nowrap;font-size:11px}
+.scope,.tag{color:var(--accent)}.redact{color:var(--muted);background:#0003}
+h1,h2,h3,p,dl,figure{margin:0}h1{font-size:clamp(23px,2.3vw,32px);letter-spacing:-.035em}h2{font-size:15px}h3{font-size:13px}
+.sub,small{color:var(--muted);font-size:11px}.muted{color:var(--muted)}.accent{color:var(--accent)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.titlebar{margin:0 0 13px}.titlebar p{margin-top:4px}
+.frame{background:var(--panel);border:1px solid var(--line);min-width:0}
+.head{border-bottom:1px solid var(--line);padding:11px 14px}.pad{padding:13px 14px}
+.workcols{display:grid;gap:12px;align-items:start}
+.stack{display:grid;gap:12px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(var(--count,4),minmax(0,1fr));margin:0}
+.kpis div{padding:10px 14px;border-right:1px solid var(--line)}.kpis div:last-child{border-right:0}
+dt{font-size:11px;color:var(--muted)}dd{margin:3px 0 0;font-size:20px;font-weight:650}
+td:first-child,dd,.num,time{font-family:"Cascadia Mono",Consolas,"Microsoft YaHei",monospace;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:11px}tbody tr:last-child td{border-bottom:0}
+tr.data-total td{color:var(--accent)}
+ul.reset,ol.reset{padding:0;margin:0;list-style:none}
+.reset>li{padding:9px 0;border-bottom:1px solid var(--line)}.reset>li:last-child{border:0}
+footer{padding-top:11px;border-top:1px solid var(--line);margin-top:13px;color:var(--muted);font-size:11px}
+details{border-bottom:1px solid var(--line);padding:8px 0}details:last-child{border-bottom:0}
+summary{cursor:pointer;color:var(--ink);font-size:12px}
+details p{padding:7px 0 2px;color:var(--muted);font-size:12px}
+fieldset{min-width:0;margin:0;border:0;padding:0;position:relative}legend{padding:0;color:var(--muted);font-size:11px;margin-bottom:7px}
+.switches>input{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%)}
+.switches .tabs{gap:4px}.switches .tabs label{display:inline-block;padding:5px 8px;border:1px solid var(--line);cursor:pointer;border-radius:4px}
+.switches input:nth-of-type(1):checked~.tabs label:nth-child(1),.switches input:nth-of-type(2):checked~.tabs label:nth-child(2),.switches input:nth-of-type(3):checked~.tabs label:nth-child(3){color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent)}
+.switches input:nth-of-type(1):focus-visible~.tabs label:nth-child(1),.switches input:nth-of-type(2):focus-visible~.tabs label:nth-child(2),.switches input:nth-of-type(3):focus-visible~.tabs label:nth-child(3){outline:2px solid var(--accent);outline-offset:2px}
+.views{margin-top:10px}.views>.view{display:none}
+.switches input:nth-of-type(1):checked~.views>.view:nth-child(1),.switches input:nth-of-type(2):checked~.views>.view:nth-child(2),.switches input:nth-of-type(3):checked~.views>.view:nth-child(3){display:block}
+.chart-wrap{padding:12px 12px 9px}.plot{position:relative;margin:4px 43px 26px 7px;height:var(--plot-height,205px);background:repeating-linear-gradient(to right,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}
+.gridline{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.axis-y,.axis-x{position:absolute;font:11px Consolas,monospace;color:var(--muted);white-space:nowrap}
+.axis-y{left:100%;margin-left:6px;transform:translateY(-50%)}.axis-x{top:100%;margin-top:5px;transform:translateX(-50%)}
+.stroke,.area{position:absolute;inset:0;background:var(--tone)}
+.area{background:linear-gradient(color-mix(in srgb,var(--tone) 25%,transparent),transparent)}
+.legend{font-size:11px}.legend i{display:inline-block;width:7px;height:7px;margin-right:5px;background:var(--tone);border-radius:50%}
+.wick{position:absolute;width:2px;background:var(--tone);transform:translateX(-50%)}.wick i{position:absolute;left:50%;width:min(13px,2.6vw);background:var(--tone);transform:translateX(-50%);min-height:2px}
+.marker{position:absolute;height:86%;top:5%;border-left:1px dashed var(--accent);padding-left:5px;color:var(--accent);font-size:11px}
+.feedtime{color:var(--accent);font-size:11px}.circle{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:6px}
 @media(max-width:760px){
- .shell{padding:15px 14px 25px}.brandbar{flex-wrap:wrap;gap:10px}.brandbar nav{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap}
- .lead{align-items:flex-start;flex-direction:column;margin:20px 0 16px}
- .panel-head,.body{padding:12px}.small-grid>div{padding:9px}.small-grid dd{font-size:16px}
- .chart-box{padding:10px 12px 7px}.chart{min-height:160px;margin-right:32px}th,td{padding:7px 6px}
+ .shell{padding:0 11px 18px}.top{flex-wrap:wrap;padding:9px 0}.top nav{order:3;flex-basis:100%}
+ .workcols{grid-template-columns:minmax(0,1fr)!important}.head,.pad{padding:9px 10px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpis>div{padding:8px 9px;border-bottom:1px solid var(--line)}.kpis>div:nth-child(2n){border-right:0}
+ .kpis dd{font-size:15px}.plot{height:160px}.chart-wrap{padding:8px}th,td{padding:6px 5px}
 }
 
-
-.chart-h{position:absolute;left:0;right:0;border-top:1px solid var(--line);pointer-events:none}
-
-
-:root{--paper:#eef0e9;--panel:#f9faf5;--ink:#223a3b;--muted:#506968;--line:#c9d3c8;--accent:#307567;--badge-ink:#fff;--down:#a45b49}
-.ots-grid{display:grid;grid-template-columns:166px minmax(0,1fr);gap:16px}
-.ots-side{display:block;padding:11px 0;align-self:start}
-.ots-side a{display:block;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13px}
-.ots-side a:first-of-type{border-left:3px solid var(--accent);background:#e5eee8;padding-left:11px}
-.ots-side a:last-child{border-bottom:0}
-.ots-side p{font-size:11px;padding:0 14px 8px;color:var(--muted)}
-.ots-content{min-width:0}
-.ots-metrics{border-bottom:1px solid var(--line)}
-.ots-panels{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(200px,1fr);gap:13px;margin-top:13px}
-.map{position:relative;margin:13px;min-height:178px;background:#e4eeea;overflow:hidden;background-image:radial-gradient(#95afa5 1px,transparent 1px);background-size:19px 19px}
-.ground{position:absolute;height:100%;width:54%;background:#c4d6c5;clip-path:polygon(0 0,56% 0,57% 16%,74% 26%,57% 41%,72% 54%,52% 71%,63% 86%,49% 100%,0 100%)}
-.ground.right{right:-4%;transform:scaleX(-1);background:#cfdbce}
-.route{position:absolute;height:2px;background:repeating-linear-gradient(to right,#327e70 0 9px,transparent 9px 14px);transform-origin:left center}
-.route-a{width:39%;left:21%;top:34%;transform:rotate(18deg)}.route-b{width:31%;left:53%;top:63%;transform:rotate(-13deg)}
-.station{position:absolute;font-size:11px;font-weight:700;white-space:nowrap;color:#2c4a46}
-.station i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px;background:#2e786a}
-.s1{left:18%;top:24%}.s2{left:46%;top:64%}.s3{left:71%;top:45%}
-.snapshot{margin-top:13px}
-@media(max-width:940px){.ots-grid{grid-template-columns:125px minmax(0,1fr)}.ots-panels{grid-template-columns:1fr 1fr}}
-@media(max-width:690px){.ots-grid,.ots-panels{grid-template-columns:1fr}.ots-side{display:flex;flex-wrap:wrap;padding:0}.ots-side p{display:none}.ots-side a{padding:8px 10px;border-bottom:0}.ots-side a:first-of-type{padding-left:7px}.map{min-height:160px}.s3{left:66%}}
-</style>
-</head>
-<body>
-<div class="shell">
-<header class="brandbar"><a class="brand" href="#main"><i class="brandmark" aria-hidden="true">油</i>OTS</a><nav aria-label="工作区导航"><a href="#world">市场快照</a><a href="#routes">物流视图</a><a href="#sources">证据记录</a></nav><span class="scope">概念预览 · 虚构数据</span></header>
-<main id="main">
-<div class="lead"><div><h1>原油研究工作区</h1><p>在同一视图查看供需快照、物流和来源记录。</p></div><span class="mono meta">样例日 16:00</span></div>
-<div class="ots-grid">
-<nav class="panel ots-side" aria-label="研究栏目"><p>研究工作区</p><a href="#world">全球简报</a><a href="#routes">供需与物流</a><a href="#sources">证据与时点</a></nav>
-<div class="ots-content">
-<section class="panel" id="world" aria-labelledby="world-title"><div class="panel-head"><h2 id="world-title">样例供需快照</h2><span class="pill">合成数据</span></div><div class="ots-metrics"><dl class="small-grid"><div><dt>供应指数</dt><dd class="num">104.2</dd></div><div><dt>需求指数</dt><dd class="num">101.8</dd></div><div><dt>库存指数</dt><dd class="num">98.6</dd></div></dl></div></section>
-<div class="ots-panels" id="routes">
-<section class="panel" aria-labelledby="route-title">
- <div class="panel-head"><h2 id="route-title">物流线路示意</h2><span class="meta">虚构区域</span></div>
- <div class="map" role="img" aria-label="示意路线连接虚构的北部装运区、中部中转区和南部接卸区">
-   <span class="ground"></span><span class="ground right"></span><span class="route route-a"></span><span class="route route-b"></span>
-   <span class="station s1"><i></i>北部装运区</span><span class="station s2"><i></i>中部中转区</span><span class="station s3"><i></i>南部接卸区</span>
- </div>
-</section>
-<section class="panel" aria-labelledby="region-title"><div class="panel-head"><h2 id="region-title">节点记录</h2></div><table class=""><thead><tr><th scope="col">样例节点</th><th scope="col">数量</th><th scope="col">待核对项</th></tr></thead><tbody><tr><td>北部装运区</td><td>86</td><td>更新装运窗口</td></tr><tr><td>中部中转区</td><td>74</td><td>核对到港统计</td></tr><tr><td>南部接卸区</td><td>92</td><td>补充卸货记录</td></tr></tbody></table></section>
-</div>
-<section class="panel snapshot" id="sources" aria-labelledby="source-title"><div class="panel-head"><h2 id="source-title">证据与时点</h2><span class="meta">虚构记录</span></div><table class=""><thead><tr><th scope="col">时点</th><th scope="col">样例文档</th><th scope="col">记录状态</th></tr></thead><tbody><tr><td>08:00</td><td>样例日供需简报</td><td>首次登记</td></tr><tr><td>11:20</td><td>虚构港口更新</td><td>补充到港信息</td></tr><tr><td>16:00</td><td>样例日供需简报</td><td>修订版</td></tr></tbody></table></section>
-</div>
-</div>
-</main>
-<footer>仅供公开技术参考 · 图表与案例均为合成数据</footer>
-</div>
-</body>
-</html>
+:root{--bg:#0b0e14;--panel:#151c26;--ink:#ecf2fc;--muted:#a6b6ca;--line:#2b394d;--accent:#9ecbf0}
+.ots{grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);margin-top:12px}
+.ots .plot{--plot-height:215px}.scope-report{border-bottom:1px solid var(--line)}.alerts p{margin-top:4px}
+</style></head>
+<body><div class="shell"><header class="top"><a href="#content" class="brand">OTS</a><nav aria-label="工作区导航"><a href="#summary">总览</a><a href="#research">市场研究</a><a href="#execution">模拟执行</a><a href="#health">系统状态</a></nav><span class="scope">概念预览 · 虚构数据</span></header>
+<main id="content"><div class="titlebar row"><div><h1>原油研究与模拟执行总控台</h1><p class="sub">研究快照、净值和账本状态</p></div><span class="scope">演示环境</span></div><section class="frame" id="summary"><div class="head row"><h2>研究与模拟概况</h2><span class="tag">全部为虚构数据</span></div><div class="row scope-report" style="padding:9px 13px"><span class="sub">模拟交易观察</span><span class="redact">账户和策略名称已遮盖</span></div><dl class="kpis" style="--count:4"><div><dt>样例供应指数</dt><dd>104.2</dd></div><div><dt>样例需求指数</dt><dd>101.8</dd></div><div><dt>样例可见库存</dt><dd>98.6</dd></div><div><dt>模拟组合净值</dt><dd>102.36</dd></div></dl></section><div class="workcols ots"><section class="frame" id="research"><div class="head row"><h2>原油研究与模拟净值</h2><span class="tag">合成记录</span></div><div class="pad"><fieldset class="switches"><legend>研究视图</legend><input type="radio" id="ots-market-0" name="ots-market" aria-label="模拟净值" checked><input type="radio" id="ots-market-1" name="ots-market" aria-label="供需简报" ><div class="tabs"><label for="ots-market-0">模拟净值</label><label for="ots-market-1">供需简报</label></div><div class="views"><div class="view"><figure class="chart-wrap"><div class="plot" role="img" aria-label="合成净值与示例对照曲线"><span class="gridline" style="top:0.00%"></span><span class="axis-y" style="top:0.00%">103</span><span class="gridline" style="top:25.00%"></span><span class="axis-y" style="top:25.00%">102</span><span class="gridline" style="top:50.00%"></span><span class="axis-y" style="top:50.00%">101</span><span class="gridline" style="top:75.00%"></span><span class="axis-y" style="top:75.00%">100</span><span class="axis-x" style="left:3%">样例日 01</span><span class="axis-x" style="left:50%">样例日 06</span><span class="axis-x" style="left:96%">样例日 12</span><i class="area" style="--tone:#9ecbf0;clip-path:polygon(0.000% 75.000%,9.091% 80.000%,18.182% 67.500%,27.273% 62.500%,36.364% 51.500%,45.455% 59.250%,54.545% 44.000%,63.636% 48.500%,72.727% 34.750%,81.818% 37.250%,90.909% 30.000%,100.000% 16.000%,100.000% 100.000%,0.000% 100.000%)"></i><i class="stroke" style="--tone:#9ecbf0;clip-path:polygon(0.000% 74.450%,9.091% 79.450%,18.182% 66.950%,27.273% 61.950%,36.364% 50.950%,45.455% 58.700%,54.545% 43.450%,63.636% 47.950%,72.727% 34.200%,81.818% 36.700%,90.909% 29.450%,100.000% 15.450%,100.000% 16.550%,90.909% 30.550%,81.818% 37.800%,72.727% 35.300%,63.636% 49.050%,54.545% 44.550%,45.455% 59.800%,36.364% 52.050%,27.273% 63.050%,18.182% 68.050%,9.091% 80.550%,0.000% 75.550%)"></i><i class="stroke" style="--tone:#d3b07d;clip-path:polygon(0.000% 74.450%,9.091% 71.450%,18.182% 73.200%,27.273% 67.700%,36.364% 66.700%,45.455% 65.700%,54.545% 61.700%,63.636% 59.450%,72.727% 60.950%,81.818% 56.450%,90.909% 54.950%,100.000% 48.450%,100.000% 49.550%,90.909% 56.050%,81.818% 57.550%,72.727% 62.050%,63.636% 60.550%,54.545% 62.800%,45.455% 66.800%,36.364% 67.800%,27.273% 68.800%,18.182% 74.300%,9.091% 72.550%,0.000% 75.550%)"></i></div><figcaption class="legend"><span><i style="--tone:#9ecbf0"></i>模拟组合</span><span><i style="--tone:#d3b07d"></i>合成对照</span></figcaption></figure></div><div class="view"><table><thead><tr><th scope="col">供需样例</th><th scope="col">指数</th><th scope="col">最近变化</th></tr></thead><tbody><tr><td>样例供应</td><td>104.2</td><td>装运计划更新</td></tr><tr><td>样例需求</td><td>101.8</td><td>接卸计划更新</td></tr><tr><td>样例库存</td><td>98.6</td><td>虚构统计修订</td></tr></tbody></table></div></div></fieldset></div></section><div class="stack"><section class="frame" id="execution"><div class="head row"><h2>模拟执行与账本</h2></div><div class="pad"><fieldset class="switches"><legend>账本视图</legend><input type="radio" id="ots-execution-0" name="ots-execution" aria-label="委托列表" checked><input type="radio" id="ots-execution-1" name="ots-execution" aria-label="成交与撤回" ><div class="tabs"><label for="ots-execution-0">委托列表</label><label for="ots-execution-1">成交与撤回</label></div><div class="views"><div class="view"><table><thead><tr><th scope="col">合成编号</th><th scope="col">处理阶段</th><th scope="col">数量</th></tr></thead><tbody><tr><td>SIM-O01</td><td>受理</td><td>2 手</td></tr><tr><td>SIM-O01</td><td>部分成交</td><td>1 / 2 手</td></tr><tr><td>SIM-O04</td><td>撤回</td><td>2 手</td></tr></tbody></table></div><div class="view"><table><thead><tr><th scope="col">时间</th><th scope="col">合成编号</th><th scope="col">状态</th></tr></thead><tbody><tr><td>10:18:01</td><td>SIM-O01</td><td>委托已受理</td></tr><tr><td>10:18:06</td><td>SIM-O01</td><td>成交 1 手</td></tr><tr><td>10:27:02</td><td>SIM-O04</td><td>撤回已确认</td></tr></tbody></table></div></div></fieldset></div></section><section class="frame" id="health"><div class="head row"><h2>系统健康与告警</h2></div><div class="pad"><ul class="reset alerts"><li><span class="circle"></span>行情视图　<span class="meta">合成数据已载入</span></li><li><span class="circle"></span>样例账本　<span class="meta">可查看</span></li><li><span class="redact">服务地址与账户标识已遮盖</span></li></ul></div></section></div></div></main><footer>仅供公开技术参考 · 图表、委托和事件均为虚构示例</footer></div></body></html>
